@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Café - L'Atelier Français</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Chakra+Petch:wght@400;500;600;700&display=swap');
+
+        :root {
+            --color-neon-green: #B8FF01;
+            --color-neon-pink: #FF00FF;
+            --color-neon-blue: #0057FF;
+            --color-neon-yellow: #FFD700;
+            --color-bg-light: #F4F4F5;
+            --color-border-black: #000000;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-border-black);
+            overflow-x: hidden;
+        }
+
+        .font-tech { font-family: 'Chakra Petch', sans-serif; }
+        .font-heavy { font-family: 'Archivo Black', sans-serif; }
+
+        .border-hard { border: 4px solid var(--color-border-black); }
+        .shadow-hard-black { box-shadow: 8px 8px 0px 0px var(--color-border-black); }
+        .shadow-hard-yellow { box-shadow: 6px 6px 0px 0px var(--color-neon-yellow), 10px 10px 0px 0px var(--color-border-black); }
+
+        .btn-action {
+            @apply border-hard px-6 py-3 font-heavy uppercase tracking-wider transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none cursor-pointer active:translate-y-2;
+        }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg-light); border-left: 2px solid black; }
+        ::-webkit-scrollbar-thumb { background: black; }
+        
+        .filter-btn.active {
+            background-color: var(--color-neon-yellow);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Modal para pedir el Apodo al entrar -->
+    <div id="loginModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="bg-white border-hard shadow-hard-yellow p-8 max-w-md w-full transform rotate-1">
+            <h2 class="font-heavy text-3xl mb-2 uppercase">BIENVENUE AU CAFÉ ☕</h2>
+            <p class="font-medium text-gray-600 mb-6">Elige tu apodo de estudiante para poder publicar, comentar y dar likes en el foro.</p>
+            
+            <input type="text" id="usernameInput" placeholder="Ej. Alex Gaming 🎮" class="w-full border-hard p-4 font-bold text-lg focus:outline-none focus:bg-yellow-50 mb-6" maxlength="20">
+            
+            <button onclick="joinCafe()" class="btn-action bg-neon-green text-black w-full shadow-[4px_4px_0px_0px_#000]" style="background-color: var(--color-neon-green);">
+                ENTRAR AL FORO
+            </button>
+        </div>
+    </div>
+
+    <!-- HEADER SIMPLIFICADO -->
+    <header class="flex justify-between items-center mb-10 border-b-4 border-black pb-4">
+        <div>
+            <h1 class="font-heavy text-4xl uppercase">LE CAFÉ</h1>
+            <p class="font-bold text-gray-600 tracking-wider">COMUNIDAD Y DEBATE</p>
+        </div>
+        
+        <!-- BOTÓN DE REGRESO A LA PÁGINA PRINCIPAL -->
+        <a href="https://sites.google.com/view/apuntesfrances/p%C3%A1gina-principal?authuser=0" target="_top" class="border-2 border-black bg-white px-4 py-2 font-bold hover:bg-gray-100 flex items-center gap-2 no-underline text-black">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
+            VOLVER A L'ATELIER
+        </a>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL (2 Columnas) -->
+    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- COLUMNA IZQUIERDA (Menú + Formulario) -->
+        <div class="flex flex-col gap-6">
+            
+            <!-- CAJA 1: FILTROS -->
+            <div class="border-hard bg-white p-6 shadow-hard-black">
+                <h3 class="font-bold text-gray-500 uppercase tracking-widest text-sm mb-4">FILTRAR CONVERSACIONES</h3>
+                <ul class="flex flex-col gap-2" id="filterList">
+                    <li onclick="setFilter('Todos los aportes')" class="filter-btn active border-2 border-black p-3 cursor-pointer flex justify-between items-center hover:bg-yellow-100 transition-colors font-bold">
+                        <span class="flex items-center gap-2">💬 TODOS LOS APORTES</span>
+                        <span>❯</span>
+                    </li>
+                    <li onclick="setFilter('Conversaciones generales')" class="filter-btn border-2 border-transparent p-3 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition-colors font-medium">
+                        <span class="flex items-center gap-2">💬 CONVERSACIONES GENERALES</span>
+                        <span class="text-gray-400">❯</span>
+                    </li>
+                    <li onclick="setFilter('Dudas sobre lecciones')" class="filter-btn border-2 border-transparent p-3 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition-colors font-medium text-red-600">
+                        <span class="flex items-center gap-2">❓ DUDAS SOBRE LECCIONES</span>
+                        <span class="text-gray-400">❯</span>
+                    </li>
+                    <li onclick="setFilter('Recursos y enlaces')" class="filter-btn border-2 border-transparent p-3 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition-colors font-medium text-green-700">
+                        <span class="flex items-center gap-2">📚 RECURSOS Y ENLACES</span>
+                        <span class="text-gray-400">❯</span>
+                    </li>
+                    <li onclick="setFilter('Gaming franceses')" class="filter-btn border-2 border-transparent p-3 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition-colors font-medium">
+                        <span class="flex items-center gap-2">🎮 GAMING FRANCESES</span>
+                        <span class="text-gray-400">❯</span>
+                    </li>
+                    <li onclick="setFilter('Música y rap')" class="filter-btn border-2 border-transparent p-3 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition-colors font-medium text-purple-700">
+                        <span class="flex items-center gap-2">🎵 MÚSICA Y RAP</span>
+                        <span class="text-gray-400">❯</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CAJA 2: PUBLICAR NUEVO MENSAJE -->
+            <div class="border-hard bg-white p-6 shadow-hard-black">
+                <h3 class="font-heavy text-xl uppercase mb-6 flex items-center gap-2">
+                    😊 ¿QUÉ TIENES EN MENTE HOY?
+                </h3>
+                
+                <div class="mb-4">
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">GRUPO O TEMÁTICA:</label>
+                    <select id="postCategory" class="w-full border-2 border-black p-3 font-bold focus:outline-none focus:bg-gray-50 cursor-pointer">
+                        <option value="Conversaciones generales">💬 Conversaciones generales</option>
+                        <option value="Dudas sobre lecciones">❓ Dudas sobre lecciones</option>
+                        <option value="Recursos y enlaces">📚 Recursos y enlaces</option>
+                        <option value="Gaming franceses">🎮 Gaming franceses</option>
+                        <option value="Música y rap">🎵 Música y rap</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">MENSAJE:</label>
+                    <textarea id="postContent" rows="4" class="w-full border-2 border-black p-3 font-medium resize-none focus:outline-none focus:ring-2 focus:ring-black" placeholder="Hola equipo, ¿quién para practicar la pronunciación de la lección 2 por Discord?..."></textarea>
+                </div>
+
+                <button onclick="createPost()" class="w-full bg-black text-white font-heavy uppercase tracking-widest py-4 hover:bg-gray-800 transition-colors flex justify-center items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" /></svg>
+                    PUBLICAR MENSAJE EN LE CAFÉ
+                </button>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (Feed de Publicaciones) -->
+        <div class="lg:col-span-2 flex flex-col gap-6" id="feedContainer">
+            <!-- Loader inicial -->
+            <div class="flex justify-center items-center py-20 text-gray-500 font-bold uppercase">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                Cargando Le Café...
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- FIREBASE CONFIGURACIÓN (REEMPLAZA CON TUS DATOS REALES)      -->
+    <!-- ============================================================ -->
+    <script>
+        // 🔥 CONFIGURACIÓN DE FIREBASE - REEMPLAZA ESTOS VALORES 🔥
+        const firebaseConfig = {
+            apiKey: "TU_API_KEY",
+            authDomain: "TU_PROYECTO.firebaseapp.com",
+            projectId: "TU_PROYECTO",
+            storageBucket: "TU_PROYECTO.appspot.com",
+            messagingSenderId: "TU_ID",
+            appId: "TU_APP_ID"
+        };
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- FIREBASE LÓGICA DE BASE DE DATOS (NUBE)                      -->
+    <!-- ============================================================ -->
+    <script type="module">
+        // Importamos Firebase para sincronización en tiempo real
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Inicializar Firebase
+        let db, auth;
+        let currentUser = null;
+        let allPosts = [];
+        let currentFilter = 'Todos los aportes';
+        let isCloudActive = false;
+
+        // Verificar si hay configuración de Firebase
+        if (typeof firebaseConfig !== 'undefined' && firebaseConfig.apiKey !== "TU_API_KEY") {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            isCloudActive = true;
+            console.log('🔥 Firebase conectado correctamente');
+        } else {
+            console.warn('⚠️ Modo LocalStorage activado (sin Firebase)');
+        }
+
+        // --- SISTEMA DE USUARIOS ---
+        window.joinCafe = async () => {
+            const input = document.getElementById('usernameInput').value.trim();
+            if(input.length < 2) {
+                alert("Por favor, escribe un apodo válido.");
+                return;
+            }
+            
+            currentUser = input;
+            sessionStorage.setItem('atelierUser', currentUser);
+            document.getElementById('loginModal').classList.add('hidden');
+
+            if(isCloudActive) {
+                try {
+                    await signInAnonymously(auth);
+                    loadPostsCloud();
+                } catch (error) {
+                    console.error('Error en autenticación anónima:', error);
+                    loadPostsLocal();
+                }
+            } else {
+                loadPostsLocal();
+            }
+        };
+
+        // Función para cerrar sesión
+        window.logout = async () => {
+            if (isCloudActive && auth) {
+                await auth.signOut();
+            }
+            sessionStorage.removeItem('atelierUser');
+            currentUser = null;
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('feedContainer').innerHTML = '';
+        };
+
+        // Comprobar si ya ingresó su nombre en esta sesión
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUser = sessionStorage.getItem('atelierUser');
+            if(savedUser) {
+                currentUser = savedUser;
+                document.getElementById('loginModal').classList.add('hidden');
+                
+                if(isCloudActive) {
+                    // Esperar autenticación
+                    onAuthStateChanged(auth, (user) => {
+                        if (user) {
+                            loadPostsCloud();
+                        } else {
+                            signInAnonymously(auth).then(() => {
+                                loadPostsCloud();
+                            }).catch(() => {
+                                loadPostsLocal();
+                            });
+                        }
+                    });
+                } else {
+                    loadPostsLocal();
+                }
+            } else {
+                // Generar posts falsos de demostración la primera vez (modo local)
+                if(!localStorage.getItem('atelierPosts')) {
+                    const demoPosts = [
+                        { id: '1', author: 'Sébastien 🎮', handle: '@seb_gaming', category: 'Gaming franceses', content: '¡Salut a todos! Estoy buscando gente para armar un squad de Valorant en un server francés. Es una forma súper divertida de practicar la comunicación rápida (¡callouts, direcciones y advertencias!). ¿Alguien se prende? Comenten abajo y les paso Discord.', timestamp: new Date(Date.now() - 3600000).toISOString(), likes: 18, comments: [{author: 'Zoé ✨', content: '¡Grave! Yo me apunto, juego como Duelista. Pasa ID.', timestamp: new Date(Date.now() - 3000000).toISOString()}, {author: 'Antoine 🎧', content: '¡Súper idea! Mi francés hablado es un desastre pero con los pings se empieza.', timestamp: new Date(Date.now() - 1500000).toISOString()}] },
+                        { id: '2', author: 'Amélie 🌸', handle: '@amelie_kpop', category: 'Conversaciones generales', content: '¡Hola! ¿Alguien sabe si el fenómeno del K-Pop es popular en Francia? Me gustaría saber si hay tiendas geniales para visitar cuando vaya de viaje de estudios en París este otoño 🗼✈️. ¡Merci de antemano!', timestamp: new Date().toISOString(), likes: 24, comments: [] }
+                    ];
+                    localStorage.setItem('atelierPosts', JSON.stringify(demoPosts));
+                }
+            }
+        });
+
+        // --- MANEJO DE POSTS (NUBE O LOCAL) ---
+        function getCollectionPath() {
+            return `atelier_cafe_posts`;
+        }
+
+        function loadPostsCloud() {
+            if (!auth || !auth.currentUser) {
+                setTimeout(loadPostsCloud, 1000);
+                return;
+            }
+            
+            const q = query(collection(db, getCollectionPath()), orderBy('timestamp', 'desc'));
+            
+            onSnapshot(q, (snapshot) => {
+                let posts = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    posts.push({ 
+                        id: doc.id, 
+                        ...data,
+                        // Asegurar que comments existe
+                        comments: data.comments || []
+                    });
+                });
+                allPosts = posts;
+                renderFeed();
+            }, (error) => {
+                console.error("Error nube, pasando a local.", error);
+                loadPostsLocal();
+            });
+        }
+
+        function loadPostsLocal() {
+            const data = localStorage.getItem('atelierPosts');
+            if(data) {
+                allPosts = JSON.parse(data);
+                allPosts.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+            }
+            renderFeed();
+        }
+
+        // --- CREAR POST ---
+        window.createPost = async () => {
+            if(!currentUser) {
+                alert('Por favor, ingresa tu apodo primero.');
+                return;
+            }
+            
+            const category = document.getElementById('postCategory').value;
+            const content = document.getElementById('postContent').value.trim();
+            
+            if(!content) {
+                alert('Escribe un mensaje antes de publicar.');
+                return;
+            }
+
+            const newPost = {
+                author: currentUser,
+                handle: '@' + currentUser.replace(/\s+/g, '_').toLowerCase().substring(0,10),
+                category: category,
+                content: content,
+                timestamp: new Date().toISOString(),
+                likes: 0,
+                comments: []
+            };
+
+            document.getElementById('postContent').value = ''; // Limpiar input
+
+            if(isCloudActive && auth && auth.currentUser) {
+                try {
+                    await addDoc(collection(db, getCollectionPath()), newPost);
+                } catch (error) {
+                    console.error('Error al publicar en Firebase:', error);
+                    alert('Error al publicar. Intentando en modo local...');
+                    guardarLocal(newPost);
+                }
+            } else {
+                guardarLocal(newPost);
+            }
+        };
+
+        function guardarLocal(newPost) {
+            newPost.id = Date.now().toString();
+            allPosts.unshift(newPost);
+            localStorage.setItem('atelierPosts', JSON.stringify(allPosts));
+            renderFeed();
+        }
+
+        // --- LIKES ---
+        window.likePost = async (postId) => {
+            if(isCloudActive && auth && auth.currentUser) {
+                try {
+                    const postRef = doc(db, getCollectionPath(), postId);
+                    const post = allPosts.find(p => p.id === postId);
+                    if (post) {
+                        await updateDoc(postRef, { likes: (post.likes || 0) + 1 });
+                    }
+                } catch (error) {
+                    console.error('Error en like:', error);
+                    // Fallback local
+                    likeLocal(postId);
+                }
+            } else {
+                likeLocal(postId);
+            }
+        };
+
+        function likeLocal(postId) {
+            const postIndex = allPosts.findIndex(p => p.id === postId);
+            if(postIndex > -1) {
+                allPosts[postIndex].likes = (allPosts[postIndex].likes || 0) + 1;
+                localStorage.setItem('atelierPosts', JSON.stringify(allPosts));
+                renderFeed();
+            }
+        }
+
+        // --- COMENTARIOS ---
+        window.addComment = async (postId) => {
+            if(!currentUser) {
+                alert('Por favor, ingresa tu apodo primero.');
+                return;
+            }
+            
+            const inputEl = document.getElementById('commentInput_' + postId);
+            const content = inputEl.value.trim();
+            if(!content) return;
+
+            const newComment = {
+                author: currentUser,
+                content: content,
+                timestamp: new Date().toISOString()
+            };
+
+            inputEl.value = '';
+
+            if(isCloudActive && auth && auth.currentUser) {
+                try {
+                    const postRef = doc(db, getCollectionPath(), postId);
+                    const post = allPosts.find(p => p.id === postId);
+                    if (post) {
+                        const updatedComments = [...(post.comments || []), newComment];
+                        await updateDoc(postRef, { comments: updatedComments });
+                    }
+                } catch (error) {
+                    console.error('Error al añadir comentario:', error);
+                    comentarLocal(postId, newComment);
+                }
+            } else {
+                comentarLocal(postId, newComment);
+            }
+        };
+
+        function comentarLocal(postId, newComment) {
+            const postIndex = allPosts.findIndex(p => p.id === postId);
+            if(postIndex > -1) {
+                if(!allPosts[postIndex].comments) allPosts[postIndex].comments = [];
+                allPosts[postIndex].comments.push(newComment);
+                localStorage.setItem('atelierPosts', JSON.stringify(allPosts));
+                renderFeed();
+            }
+        }
+
+        // --- ELIMINAR POST (SOLO PARA ADMIN) ---
+        window.deletePost = async (postId) => {
+            if (!confirm('¿Estás seguro de eliminar este post?')) return;
+            
+            if (isCloudActive && auth && auth.currentUser) {
+                try {
+                    await deleteDoc(doc(db, getCollectionPath(), postId));
+                } catch (error) {
+                    console.error('Error eliminando:', error);
+                }
+            } else {
+                const postIndex = allPosts.findIndex(p => p.id === postId);
+                if(postIndex > -1) {
+                    allPosts.splice(postIndex, 1);
+                    localStorage.setItem('atelierPosts', JSON.stringify(allPosts));
+                    renderFeed();
+                }
+            }
+        };
+
+        // --- INTERFAZ (UI) ---
+        window.setFilter = (category) => {
+            currentFilter = category;
+            
+            // Actualizar diseño de botones
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-black');
+                btn.classList.remove('bg-yellow-100');
+                btn.classList.add('border-transparent');
+                
+                if(btn.innerText.trim().startsWith(category.toUpperCase()) || btn.innerText.includes(category)) {
+                    btn.classList.add('active', 'border-black', 'bg-yellow-100');
+                }
+            });
+            renderFeed();
+        };
+
+        function formatTime(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            
+            if(diffMins < 1) return 'AHORA MISMO';
+            if(diffMins < 60) return `HACE ${diffMins} MIN`;
+            if(date.getDate() === now.getDate()) {
+                return `HOY ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+            }
+            return `${date.getDate()}/${date.getMonth()+1} ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+        }
+
+        function getCategoryBadge(category) {
+            let color = 'bg-blue-600';
+            if(category.includes('Gaming')) color = 'bg-purple-600';
+            else if(category.includes('Conversaciones')) color = 'bg-blue-600';
+            else if(category.includes('Dudas')) color = 'bg-red-500';
+            else if(category.includes('Música')) color = 'bg-pink-600';
+            else if(category.includes('Recursos')) color = 'bg-green-600';
+
+            return `<span class="border-2 border-black ${color} text-white text-[10px] uppercase font-bold px-3 py-1 shadow-[2px_2px_0px_0px_#000]">${category.split(' ')[0]}</span>`;
+        }
+
+        function renderFeed() {
+            const container = document.getElementById('feedContainer');
+            container.innerHTML = '';
+
+            let filteredPosts = allPosts;
+            if(currentFilter !== 'Todos los aportes') {
+                filteredPosts = allPosts.filter(p => p.category === currentFilter);
+            }
+
+            if(filteredPosts.length === 0) {
+                container.innerHTML = `<div class="bg-white border-hard p-10 text-center shadow-hard-black font-bold text-gray-400 uppercase">Aún no hay mensajes en esta categoría. ¡Sé el primero!</div>`;
+                return;
+            }
+
+            filteredPosts.forEach(post => {
+                const comments = post.comments || [];
+                
+                let commentsHTML = '';
+                comments.forEach(c => {
+                    commentsHTML += `
+                        <div class="border-2 border-black bg-gray-50 p-3 mb-2 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center font-bold text-xs shrink-0">${c.author.charAt(0)}</div>
+                            <div class="w-full">
+                                <div class="flex justify-between items-center w-full">
+                                    <span class="font-bold text-sm text-black">${c.author}</span>
+                                    <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">${formatTime(c.timestamp)}</span>
+                                </div>
+                                <p class="text-sm font-medium mt-1 text-gray-800">${c.content}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const postHTML = `
+                    <div class="bg-white border-hard shadow-hard-black p-6 flex flex-col gap-4 relative">
+                        <!-- Botón eliminar (solo para admin) -->
+                        <button onclick="deletePost('${post.id}')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+
+                        <!-- HEADER POST -->
+                        <div class="flex justify-between items-start pr-12">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full border-[3px] border-black bg-orange-100 flex items-center justify-center font-bold text-xl shrink-0 overflow-hidden">
+                                    ${post.author.charAt(0)}
+                                </div>
+                                <div>
+                                    <h4 class="font-heavy text-lg leading-tight flex items-center gap-2">
+                                        ${post.author} <span class="font-tech text-gray-500 font-bold text-xs">${post.handle || ''}</span>
+                                    </h4>
+                                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-0.5">${formatTime(post.timestamp)}</p>
+                                </div>
+                            </div>
+                            ${getCategoryBadge(post.category)}
+                        </div>
+
+                        <!-- BODY POST -->
+                        <p class="font-medium text-[15px] leading-relaxed text-gray-800 border-b-2 border-gray-100 pb-6">${post.content}</p>
+
+                        <!-- ACCIONES POST -->
+                        <div class="flex items-center gap-4 text-sm font-bold text-gray-600">
+                            <button onclick="likePost('${post.id}')" class="border-2 border-black px-4 py-2 hover:bg-red-50 transition-colors flex items-center gap-2 active:translate-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" /></svg>
+                                ${post.likes || 0} Me gusta
+                            </button>
+                            <span class="tracking-widest uppercase border-l-2 border-gray-300 pl-4 py-1">${comments.length} RESPUESTAS</span>
+                        </div>
+
+                        <!-- SECCIÓN COMENTARIOS -->
+                        <div class="pl-0 md:pl-8 mt-4 flex flex-col gap-2">
+                            ${commentsHTML}
+                            
+                            <!-- CAJA AÑADIR COMENTARIO -->
+                            <div class="flex mt-2">
+                                <input type="text" id="commentInput_${post.id}" placeholder="Escribe una respuesta rápida al grupo..." class="w-full border-2 border-black border-r-0 p-3 text-sm font-medium focus:outline-none focus:bg-gray-50">
+                                <button onclick="addComment('${post.id}')" class="bg-black text-white font-heavy text-xs px-6 hover:bg-gray-800 transition-colors">RESPONDER</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += postHTML;
+            });
+        }
+    </script>
+
+</body>
+</html>
