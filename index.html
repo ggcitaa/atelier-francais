@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Atelier Français - V2.0</title>
+    <!-- Importamos Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google Fonts para el estilo "Gamer/Cyberpunk" y "Outfit" para el diccionario -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&family=Outfit:wght@400;500;600;700&display=swap');
+
+        /* Configuración de colores personalizados */
+        :root {
+            --color-neon-green: #B8FF01;
+            --color-neon-pink: #FF00FF;
+            --color-neon-blue: #0057FF;
+            --color-bg-light: #F0F0F0;
+            --color-border-black: #000000;
+        }
+
+        /* Estilos base */
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-border-black);
+            overflow-x: hidden; /* Evitar scroll horizontal por animaciones */
+        }
+
+        /* Fuentes personalizadas */
+        .font-pixel { font-family: 'Press Start 2P', cursive; }
+        .font-tech { font-family: 'Chakra Petch', sans-serif; }
+        .font-heavy { font-family: 'Archivo Black', sans-serif; }
+        .font-dico { font-family: 'Outfit', sans-serif; } /* NUEVA FUENTE PARA EL DICCIONARIO */
+
+        /* Estilos de bordes y sombras duras estilo "Gen-Z" */
+        .border-hard {
+            border: 4px solid var(--color-border-black);
+        }
+        .shadow-hard-green {
+            box-shadow: 6px 6px 0px 0px var(--color-neon-green), 10px 10px 0px 0px var(--color-border-black);
+        }
+        .shadow-hard-pink {
+            box-shadow: 6px 6px 0px 0px var(--color-neon-pink), 10px 10px 0px 0px var(--color-border-black);
+        }
+        .shadow-hard-blue {
+            box-shadow: 6px 6px 0px 0px var(--color-neon-blue), 10px 10px 0px 0px var(--color-border-black);
+        }
+        .shadow-hard-black {
+            box-shadow: 8px 8px 0px 0px var(--color-border-black);
+        }
+
+        /* Animaciones */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .opacity-0-init { opacity: 0; }
+
+        /* Estilos específicos de elementos */
+        .nav-item {
+            @apply border-hard bg-white px-4 py-2 flex items-center gap-2 font-bold uppercase text-sm tracking-wider transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000];
+        }
+        .btn-action {
+            @apply border-hard px-8 py-4 font-tech font-extrabold text-lg uppercase tracking-wider flex items-center justify-center gap-3 transition-all hover:translate-x-1 hover:translate-y-1;
+        }
+        
+        /* Desplazamiento suave para los anclajes */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10">
+
+    <!-- HEADER SUPERIOR -->
+    <header class="flex flex-col md:flex-row items-center justify-between mb-8 gap-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+        <div class="flex items-center gap-4 w-full justify-center md:justify-start">
+            <div class="text-center md:text-left">
+                <h1 class="font-tech text-4xl font-extrabold uppercase leading-none">
+                    L'Atelier Français <span class="bg-neon-green text-black px-2 text-sm border-hard inline-block transform -rotate-2" style="background-color: var(--color-neon-green);">V2.0 JUVENIL-ED</span>
+                </h1>
+                <p class="font-tech text-lg font-bold text-gray-600 tracking-wider mt-1">UN ESPACIO PARA APRENDER FRANCÉS MÁS ALLÁ DEL AULA</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN ESTÁTICA CON ENLACES -->
+    <nav class="mb-12 animate-fade-in-up opacity-0-init" style="animation-delay: 0.3s;">
+        <div class="border-hard bg-neon-green p-4 md:px-6 md:py-5 shadow-hard-green flex flex-wrap justify-center md:gap-x-12 items-start gap-y-6 gap-x-4" style="background-color: var(--color-neon-green);">
+            
+            <button onclick="document.getElementById('laboratoire').scrollIntoView({behavior: 'smooth'})" class="group flex flex-col items-center md:items-start gap-2 transition-transform hover:-translate-y-1 hover:scale-105 w-[45%] md:w-auto focus:outline-none cursor-pointer bg-transparent border-none p-0 m-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.5 16.5h13"></path></svg>
+                <span class="font-tech text-xs md:text-sm font-bold uppercase tracking-wider text-black text-center md:text-left">LABORATOIRE DE GRAMMAIRE</span>
+            </button>
+
+            <a href="ENLACE_AQUI_3" target="_top" class="group flex flex-col items-center md:items-start gap-2 transition-transform hover:-translate-y-1 hover:scale-105 w-[45%] md:w-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                <span class="font-tech text-xs md:text-sm font-bold uppercase tracking-wider text-black text-center md:text-left">VOCABULAIRE (FLASHCARDS)</span>
+            </a>
+
+            <!-- ENLACE SUPERIOR HACIA LE CAFE -->
+            <a href="https://sites.google.com/view/apuntesfrances/le-cafe?authuser=0" target="_top" class="group flex flex-col items-center md:items-start gap-2 transition-transform hover:-translate-y-1 hover:scale-105 w-[45%] md:w-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span class="font-tech text-xs md:text-sm font-bold uppercase tracking-wider text-black text-center md:text-left">LE CAFÉ (COMUNIDAD)</span>
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mb-16">
+        
+        <!-- COLUMNA IZQUIERDA (Texto y Botones) -->
+        <div class="lg:col-span-2 flex flex-col gap-8 animate-fade-in-up opacity-0-init" style="animation-delay: 0.5s;">
+            <div class="inline-block">
+                <span class="border-hard bg-white px-4 py-2 font-bold uppercase tracking-wider flex items-center gap-2 shadow-hard-black transform -rotate-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 animate-spin-slow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
+                    METODOLOGÍA INTERACTIVA
+                </span>
+            </div>
+            
+            <h2 class="font-tech text-6xl md:text-8xl font-extrabold uppercase leading-none tracking-tight">
+                L'ATELIER <span class="text-neon-pink" style="color: var(--color-neon-pink);">FRANÇAIS</span>
+            </h2>
+
+            <blockquote class="border-l-8 border-neon-blue pl-6 py-2 font-bold text-2xl md:text-3xl text-blue-700 bg-blue-50 shadow-hard-blue" style="border-color: var(--color-neon-blue); color: var(--color-neon-blue);">
+                Un espacio diseñado para continuar aprendiendo francés de forma activa más allá del salón de clases.
+            </blockquote>
+
+            <div class="flex flex-wrap gap-6 mt-4">
+                <!-- Botón anclado para bajar al temario -->
+                <button onclick="document.getElementById('temario').scrollIntoView({behavior: 'smooth'})" class="btn-action bg-neon-blue text-white shadow-hard-blue hover:shadow-[8px_8px_0px_0px_#000] hover:bg-blue-700" style="background-color: var(--color-neon-blue);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    EXPLORAR TEMARIO
+                </button>
+                
+                <!-- BOTON PRINCIPAL HACIA LE CAFE -->
+                <a href="https://sites.google.com/view/apuntesfrances/le-cafe?authuser=0" target="_top" class="btn-action bg-neon-green text-black shadow-hard-green hover:shadow-[8px_8px_0px_0px_#000] hover:bg-green-400 no-underline" style="background-color: var(--color-neon-green);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    ENTRAR AL CAFÉ DE ESTUDIANTES
+                </a>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (Tablero de Anuncios de Clase) -->
+        <div class="lg:col-span-1 animate-fade-in-up opacity-0-init" style="animation-delay: 0.7s;">
+            <div class="border-hard bg-white p-6 shadow-hard-black transform rotate-1 transition-all hover:rotate-0 hover:scale-[1.02]">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-bold uppercase bg-black text-white px-3 py-1 text-sm tracking-wider">TABLEAU DE BORD</h3>
+                    <span class="border-hard bg-neon-pink text-white px-2 py-1 text-xs font-bold uppercase flex items-center gap-1 shadow-[2px_2px_0px_0px_#000]" style="background-color: var(--color-neon-pink);">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        ACTUALIZADO
+                    </span>
+                </div>
+
+                <div class="mb-6">
+                    <div class="flex items-start gap-4 mb-3">
+                        <div class="w-14 h-14 bg-neon-blue border-hard flex items-center justify-center shrink-0 shadow-[4px_4px_0px_0px_#000] transform -rotate-3" style="background-color: var(--color-neon-blue);">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">PRÓXIMA CLASE • DOMINGO 8:00 AM</p>
+                            <h4 class="font-tech text-xl font-extrabold uppercase leading-tight">Le Passé Composé vs Imparfait</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-hard bg-gray-100 p-5 mb-6 shadow-[4px_4px_0px_0px_#000]">
+                    <div class="flex items-center gap-2 mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-neon-pink" style="color: var(--color-neon-pink);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span class="text-sm font-bold uppercase tracking-wider border-b-2 border-black inline-block">EN LA CLASE ANTERIOR...</span>
+                    </div>
+                    
+                    <ul class="space-y-3 mt-4">
+                        <li class="flex items-start gap-2">
+                            <span class="font-tech text-neon-blue font-bold">▶</span>
+                            <span class="text-sm font-medium"><strong class="uppercase text-xs text-gray-500">TEMA:</strong> Direcciones y lugares en la ciudad.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="font-tech text-neon-blue font-bold">▶</span>
+                            <span class="text-sm font-medium"><strong class="uppercase text-xs text-gray-500">GRAMÁTICA:</strong> Uso de preposiciones (à, en, chez).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="font-tech text-neon-pink font-bold">▶</span>
+                            <span class="text-sm font-medium"><strong class="uppercase text-xs text-gray-500">TAREA:</strong> No hay tarea :D</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="w-full border-hard bg-white py-4 font-heavy uppercase tracking-wider text-[15px] flex items-center justify-center gap-2 shadow-hard-black transition-all hover:translate-x-1 hover:translate-y-1 hover:bg-gray-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    VER MATERIAL DE APOYO
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MARQUESINA FRANCOFONA (FRANCIA / QUEBEC) -->
+    <div class="w-full border-y-4 border-black bg-neon-pink py-3 overflow-hidden marquee-container shadow-[0px_8px_0px_0px_#000] mb-20 animate-fade-in-up opacity-0-init" style="background-color: var(--color-neon-pink); animation-delay: 0.8s;">
+        <div class="animate-marquee flex gap-10 whitespace-nowrap items-center font-heavy text-white text-2xl tracking-widest uppercase">
+            <!-- Set 1 -->
+            <span>🗼 PARIS</span> <span>•</span>
+            <span>🍁 QUÉBEC</span> <span>•</span>
+            <span>🥐 CROISSANT</span> <span>•</span>
+            <span>🏒 HOCKEY</span> <span>•</span>
+            <span>⚜️ FRANCOPHONIE</span> <span>•</span>
+            <span>🥖 BAGUETTE</span> <span>•</span>
+            <span>🍟 POUTINE</span> <span>•</span>
+            <!-- Set 2 (Duplicado para flujo infinito) -->
+            <span>🗼 PARIS</span> <span>•</span>
+            <span>🍁 QUÉBEC</span> <span>•</span>
+            <span>🥐 CROISSANT</span> <span>•</span>
+            <span>🏒 HOCKEY</span> <span>•</span>
+            <span>⚜️ FRANCOPHONIE</span> <span>•</span>
+            <span>🥖 BAGUETTE</span> <span>•</span>
+            <span>🍟 POUTINE</span> <span>•</span>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: TEMARIO (CARRUSEL DESLIZANTE) -->
+    <section id="temario" class="w-full mb-20 pt-8 animate-fade-in-up opacity-0-init">
+        <h2 class="font-heavy text-4xl md:text-5xl uppercase mb-10 text-center flex flex-col items-center gap-2">
+            <span>PARCOURS D'APPRENTISSAGE</span>
+            <span class="w-24 h-2 bg-neon-blue border-hard"></span>
+        </h2>
+
+        <!-- Contenedor del Carrusel -->
+        <div class="relative w-full max-w-2xl mx-auto overflow-hidden">
+            <div id="curriculumCarousel" class="flex transition-transform duration-500 ease-in-out w-full">
+                
+                <!-- TARJETA SEMANA 1 -->
+                <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                    <div class="border-hard bg-white p-6 md:p-8 shadow-hard-black flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="bg-black text-white px-3 py-1 font-heavy text-sm tracking-widest">SEMAINE 1</span>
+                            <span class="bg-neon-green border-hard px-3 py-1 font-bold text-xs uppercase shadow-[2px_2px_0px_0px_#000]" style="background-color: var(--color-neon-green);">COMUNICACIÓN BÁSICA</span>
+                        </div>
+                        <h3 class="font-heavy text-3xl uppercase mb-2">LES SALUTATIONS</h3>
+                        <p class="text-gray-600 font-medium mb-6">Saludos, presentaciones y las primeras claves para sonar natural.</p>
+                        <div class="border-hard bg-gray-50 p-5 mb-8 flex-grow">
+                            <p class="text-xs text-gray-500 font-bold mb-3 uppercase tracking-wider">¿QUÉ APRENDERÁS?</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>¡Evita el típico 'Bonjour' aburrido! Usa 'Salut!' para amigos.</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Aprende a preguntar 'Ça va?' y responder 'Pas mal, miam!' o 'Grave!'.</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Preséntate diciendo 'Je m'appelle...' y pregunta 'Et toi?'.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-end items-center gap-4 mt-auto border-t-4 border-black pt-5">
+                            <a href="ENLACE_SEMANA_1" target="_top" class="w-full sm:w-auto border-hard bg-white hover:bg-neon-blue hover:text-white px-5 py-3 font-heavy text-sm uppercase text-center transition-colors shadow-[4px_4px_0px_0px_#000] active:translate-y-1 active:shadow-none">
+                                VOIR LA LEÇON ➔
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA SEMANA 2 -->
+                <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                    <div class="border-hard bg-white p-6 md:p-8 shadow-hard-black flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="bg-black text-white px-3 py-1 font-heavy text-sm tracking-widest">SEMAINE 2</span>
+                            <span class="bg-neon-blue text-white border-hard px-3 py-1 font-bold text-xs uppercase shadow-[2px_2px_0px_0px_#000]" style="background-color: var(--color-neon-blue);">MEDIDAS Y TIEMPO</span>
+                        </div>
+                        <h3 class="font-heavy text-3xl uppercase mb-2">LES NOMBRES ET LES DATES</h3>
+                        <p class="text-gray-600 font-medium mb-6">Números franceses, contar del 1 al 100 y decir tu cumpleaños.</p>
+                        <div class="border-hard bg-gray-50 p-5 mb-8 flex-grow">
+                            <p class="text-xs text-gray-500 font-bold mb-3 uppercase tracking-wider">¿QUÉ APRENDERÁS?</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>La trampa del 70, 80 y 90 (¡Matemáticas francesas en acción!).</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Expresar tu cumpleaños: 'Mon anniv c'est le...'</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Hablar sobre la hora y organizar quedadas por Discord.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-end items-center gap-4 mt-auto border-t-4 border-black pt-5">
+                            <a href="ENLACE_SEMANA_2" target="_top" class="w-full sm:w-auto border-hard bg-white hover:bg-neon-blue hover:text-white px-5 py-3 font-heavy text-sm uppercase text-center transition-colors shadow-[4px_4px_0px_0px_#000] active:translate-y-1 active:shadow-none">
+                                VOIR LA LEÇON ➔
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA SEMANA 3 -->
+                <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                    <div class="border-hard bg-white p-6 md:p-8 shadow-hard-black flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="bg-black text-white px-3 py-1 font-heavy text-sm tracking-widest">SEMAINE 3</span>
+                            <span class="bg-neon-blue text-white border-hard px-3 py-1 font-bold text-xs uppercase shadow-[2px_2px_0px_0px_#000]" style="background-color: var(--color-neon-blue);">ESTRUCTURA GRAMATICAL</span>
+                        </div>
+                        <h3 class="font-heavy text-3xl uppercase mb-2">LE PRÉSENT & LES VERBES</h3>
+                        <p class="text-gray-600 font-medium mb-6">Primeros verbos de acción franceses para hablar de tus hobbys.</p>
+                        <div class="border-hard bg-gray-50 p-5 mb-8 flex-grow">
+                            <p class="text-xs text-gray-500 font-bold mb-3 uppercase tracking-wider">¿QUÉ APRENDERÁS?</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Verbos básicos: Être (ser/estar) y Avoir (tener).</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Verbos del primer grupo que terminan en -ER (aimer, jouer, kiffer).</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Expresar gustos: 'J'aime le gaming', 'Je déteste les devoirs'.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-end items-center gap-4 mt-auto border-t-4 border-black pt-5">
+                            <a href="ENLACE_SEMANA_3" target="_top" class="w-full sm:w-auto border-hard bg-white hover:bg-neon-blue hover:text-white px-5 py-3 font-heavy text-sm uppercase text-center transition-colors shadow-[4px_4px_0px_0px_#000] active:translate-y-1 active:shadow-none">
+                                VOIR LA LEÇON ➔
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA SEMANA 4 -->
+                <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                    <div class="border-hard bg-white p-6 md:p-8 shadow-hard-black flex flex-col h-full hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="bg-black text-white px-3 py-1 font-heavy text-sm tracking-widest">SEMAINE 4</span>
+                            <span class="bg-neon-blue text-white border-hard px-3 py-1 font-bold text-xs uppercase shadow-[2px_2px_0px_0px_#000]" style="background-color: var(--color-neon-blue);">VOCABULARIO AVANZADO</span>
+                        </div>
+                        <h3 class="font-heavy text-3xl uppercase mb-2">L'ARGOT DES JEUNES (SLANG)</h3>
+                        <p class="text-gray-600 font-medium mb-6">Palabras callejeras que los jóvenes franceses usan a diario.</p>
+                        <div class="border-hard bg-gray-50 p-5 mb-8 flex-grow">
+                            <p class="text-xs text-gray-500 font-bold mb-3 uppercase tracking-wider">¿QUÉ APRENDERÁS?</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>El fenómeno del 'Verlan' (invertir las sílabas de las palabras).</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Palabras clave: 'L'argre' (dinero), 'Ouf' (loco/impresionante), 'Meuf' (chica).</span>
+                                </li>
+                                <li class="flex items-start gap-2 text-sm font-medium">
+                                    <span class="text-neon-pink font-heavy">▶</span>
+                                    <span>Uso de 'Trop' y 'Grave' como potenciadores.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-end items-center gap-4 mt-auto border-t-4 border-black pt-5">
+                            <a href="ENLACE_SEMANA_4" target="_top" class="w-full sm:w-auto border-hard bg-white hover:bg-neon-blue hover:text-white px-5 py-3 font-heavy text-sm uppercase text-center transition-colors shadow-[4px_4px_0px_0px_#000] active:translate-y-1 active:shadow-none">
+                                VOIR LA LEÇON ➔
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Controles del Carrusel de Temario -->
+        <div class="flex justify-between items-center mt-8 max-w-[200px] mx-auto">
+            <button id="prevWeekBtn" class="border-hard bg-white hover:bg-neon-pink hover:text-white p-3 shadow-[4px_4px_0px_0px_#000] active:translate-y-1 active:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            
+            <span id="weekIndicator" class="font-heavy text-xl uppercase tracking-widest">1 / 4</span>
+            
+            <button id="nextWeekBtn" class="border-hard bg-white hover:bg-neon-blue hover:text-white p-3 shadow-[4px_4px_0px_0px_#000] active:translate-y-1 active:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN: LABORATOIRE DE GRAMMAIRE (Widget Integrado) -->
+    <section id="laboratoire" class="w-full mb-20 animate-fade-in-up opacity-0-init">
+        <h2 class="font-heavy text-4xl md:text-5xl uppercase mb-10 text-center flex flex-col items-center gap-2">
+            <span>LABORATOIRE INTERACTIF</span>
+            <span class="w-24 h-2 bg-neon-pink border-hard" style="background-color: var(--color-neon-pink);"></span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- MÓDULO 1: TEXT-TO-SPEECH Y TRADUCTOR -->
+            <div class="border-hard bg-white p-6 shadow-hard-black flex flex-col relative">
+                <div id="loadingOverlay" class="hidden absolute inset-0 bg-white/80 backdrop-blur-sm z-10 flex flex-col items-center justify-center">
+                    <svg class="animate-spin h-8 w-8 text-neon-blue mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span class="font-heavy text-sm uppercase tracking-wider">Traduciendo...</span>
+                </div>
+
+                <div class="flex items-center justify-between mb-4 border-b-4 border-black pb-4">
+                    <h2 class="font-heavy text-2xl uppercase">TRADUCTOR & VOZ</h2>
+                    <div id="visualizer" class="flex items-end gap-1 h-6">
+                        <div class="wave w-2 bg-neon-blue h-1" style="background-color: var(--color-neon-blue);"></div>
+                        <div class="wave w-2 bg-neon-pink h-1" style="background-color: var(--color-neon-pink);"></div>
+                        <div class="wave w-2 bg-neon-green h-1" style="background-color: var(--color-neon-green);"></div>
+                        <div class="wave w-2 bg-black h-1"></div>
+                    </div>
+                </div>
+                
+                <p class="text-sm font-bold text-gray-500 mb-2 uppercase">Escribe en francés:</p>
+                <textarea id="textToSpeak" class="w-full border-hard p-4 font-medium text-lg resize-none focus:outline-none focus:ring-4 focus:ring-neon-green mb-4" rows="3" placeholder="Ej: Bonjour, comment ça va ?"></textarea>
+                
+                <div id="translationResult" class="hidden mb-4 border-l-4 border-neon-blue bg-blue-50 p-3" style="border-color: var(--color-neon-blue);">
+                    <p class="text-xs font-bold text-blue-500 uppercase tracking-wider mb-1">TRADUCCIÓN (ESPAÑOL):</p>
+                    <p id="translatedTextDisplay" class="font-medium text-gray-800"></p>
+                </div>
+
+                <div class="flex gap-3 mt-auto">
+                    <button onclick="translateAndSpeak()" class="btn-action bg-neon-blue text-white flex-1 flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_#000]" style="background-color: var(--color-neon-blue);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                        TRADUCIR Y ESCUCHAR
+                    </button>
+                    <button onclick="speakTextOnly()" class="btn-action bg-neon-green text-black flex items-center justify-center shadow-[4px_4px_0px_0px_#000]" style="background-color: var(--color-neon-green);" title="Solo escuchar">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÓDULO 2: BUSCADOR DE GLOSARIO -->
+            <div class="border-hard bg-white p-6 shadow-hard-black flex flex-col font-dico">
+                <div class="mb-4 border-b-4 border-black pb-4 font-tech">
+                    <h2 class="font-heavy text-2xl uppercase">DICO-GRAMMAIRE</h2>
+                    <p class="text-xs font-bold text-gray-500 uppercase mt-1">Glosario conectado a la Nube</p>
+                </div>
+                
+                <div class="relative mb-6">
+                    <input type="text" id="searchInput" onkeyup="searchDictionary()" class="w-full border-hard p-3 pl-10 font-bold focus:outline-none focus:bg-gray-50 text-lg" placeholder="Buscar verbo, regla o palabra...">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute left-3 top-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                </div>
+
+                <!-- Contenedor de Resultados -->
+                <div id="resultsContainer" class="flex-1 overflow-y-auto pr-2 space-y-4 max-h-[250px]">
+                    <!-- Los resultados se generan por JavaScript aquí -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Script COMPLETO UNIFICADO -->
+    <script>
+        // === CONFIGURACIÓN DE LA BASE DE DATOS EN LA NUBE ===
+        // Usamos el enlace "raw" de GitHub para que el código lea el archivo JSON limpio
+        const CLOUD_JSON_URL = "https://raw.githubusercontent.com/ggcitaa/FRANCES-PALABRAS/refs/heads/main/gemini-code-1781981758938.json"; 
+
+        // Diccionario base (se sobrescribirá cuando carguen los datos de GitHub)
+        let dictionary = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Animaciones de scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('opacity-0-init');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 2. Lógica del Carrusel de Temario
+            const carousel = document.getElementById('curriculumCarousel');
+            const prevWeekBtn = document.getElementById('prevWeekBtn');
+            const nextWeekBtn = document.getElementById('nextWeekBtn');
+            const weekIndicator = document.getElementById('weekIndicator');
+            
+            const totalCards = 4; // Cambia este número si agregas más semanas
+            let currentCardIndex = 0;
+
+            function updateCarouselState() {
+                carousel.style.transform = `translateX(-${currentCardIndex * 100}%)`;
+                weekIndicator.textContent = `${currentCardIndex + 1} / ${totalCards}`;
+                prevWeekBtn.disabled = currentCardIndex === 0;
+                nextWeekBtn.disabled = currentCardIndex === totalCards - 1;
+            }
+
+            if (prevWeekBtn && nextWeekBtn) {
+                prevWeekBtn.addEventListener('click', () => {
+                    if (currentCardIndex > 0) {
+                        currentCardIndex--;
+                        updateCarouselState();
+                    }
+                });
+                nextWeekBtn.addEventListener('click', () => {
+                    if (currentCardIndex < totalCards - 1) {
+                        currentCardIndex++;
+                        updateCarouselState();
+                    }
+                });
+                updateCarouselState();
+            }
+
+            // 3. Cargar diccionario de la Nube al iniciar
+            loadCloudDictionary();
+        });
+
+        // --- LÓGICA DEL LABORATOIRE DE GRAMMAIRE ---
+        
+        // Cargar datos desde GitHub (Nube)
+        async function loadCloudDictionary() {
+            if (CLOUD_JSON_URL !== "") {
+                try {
+                    // Ponemos un pequeño mensaje de carga en el buscador
+                    document.getElementById('resultsContainer').innerHTML = '<p class="text-gray-500 font-bold text-center mt-4 font-tech">Descargando palabras desde GitHub...</p>';
+                    
+                    const response = await fetch(CLOUD_JSON_URL);
+                    if (response.ok) {
+                        const cloudData = await response.json();
+                        dictionary = cloudData; // Guardamos las palabras
+                        renderDictionary(dictionary); // Las mostramos
+                    } else {
+                        throw new Error('Error en la red al descargar el archivo.');
+                    }
+                } catch (error) {
+                    console.error("No se pudo cargar la base de datos de GitHub:", error);
+                    document.getElementById('resultsContainer').innerHTML = '<p class="text-red-500 font-bold text-center mt-4 font-tech">⚠️ No se pudo cargar el diccionario. Revisa el enlace de GitHub.</p>';
+                }
+            }
+        }
+
+        // Sintetizador de Voz con Acento Francés Nativo
+        const speechVisualizer = document.getElementById('visualizer');
+        const translationBox = document.getElementById('translationResult');
+        const translatedTextDisplay = document.getElementById('translatedTextDisplay');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        let isSpeaking = false;
+
+        const synth = window.speechSynthesis;
+        let frenchVoices = [];
+
+        function initVoices() {
+            const voices = synth.getVoices();
+            frenchVoices = voices.filter(voice => 
+                voice.lang.toLowerCase().includes('fr') || 
+                voice.name.toLowerCase().includes('french') ||
+                voice.name.toLowerCase().includes('français')
+            );
+        }
+
+        initVoices();
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = initVoices;
+        }
+
+        function speak(text) {
+            if (isSpeaking) return;
+
+            if (text.trim() !== '') {
+                isSpeaking = true;
+                speechVisualizer.classList.add('speaking');
+                
+                const utterThis = new SpeechSynthesisUtterance(text);
+                
+                utterThis.lang = 'fr-FR'; 
+                utterThis.rate = 0.85;
+                
+                if (frenchVoices.length > 0) {
+                    const bestVoice = frenchVoices.find(v => v.lang === 'fr-FR') || frenchVoices[0];
+                    utterThis.voice = bestVoice;
+                } else {
+                    translatedTextDisplay.innerHTML = "⚠️ <span class='text-red-500'>Tu navegador no tiene voces en francés instaladas.</span> Podría sonar con acento español.";
+                    translationBox.classList.remove('hidden');
+                }
+
+                utterThis.onend = function () {
+                    speechVisualizer.classList.remove('speaking');
+                    isSpeaking = false;
+                };
+
+                utterThis.onerror = function () {
+                    speechVisualizer.classList.remove('speaking');
+                    isSpeaking = false;
+                };
+
+                synth.cancel();
+                synth.speak(utterThis);
+            }
+        }
+
+        function speakTextOnly() {
+            const text = document.getElementById('textToSpeak').value.trim();
+            if(text) speak(text);
+        }
+
+        async function translateAndSpeak() {
+            const text = document.getElementById('textToSpeak').value.trim();
+            if (!text) return;
+
+            loadingOverlay.classList.remove('hidden');
+            translationBox.classList.add('hidden');
+
+            try {
+                const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=fr|es`);
+                const data = await response.json();
+
+                if (data && data.responseData && data.responseData.translatedText) {
+                    translatedTextDisplay.textContent = data.responseData.translatedText;
+                    translationBox.classList.remove('hidden');
+                } else {
+                    translatedTextDisplay.textContent = "Error al traducir. Intenta de nuevo.";
+                    translationBox.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error("Error en traducción:", error);
+                translatedTextDisplay.textContent = "Error de conexión con el traductor.";
+                translationBox.classList.remove('hidden');
+            } finally {
+                loadingOverlay.classList.add('hidden');
+                speak(text);
+            }
+        }
+
+        // Renderizado del Glosario (Ahora lee desde GitHub)
+        const resultsContainer = document.getElementById('resultsContainer');
+
+        function renderDictionary(items) {
+            resultsContainer.innerHTML = '';
+            
+            if(items.length === 0) {
+                resultsContainer.innerHTML = '<p class="text-gray-400 font-bold text-center mt-4 font-tech">Aucun résultat trouvé.</p>';
+                return;
+            }
+
+            // Mostrar solo los primeros 10 resultados para no trabar la página si el JSON es muy grande
+            const displayItems = items.slice(0, 10);
+
+            displayItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "border-2 border-black p-3 bg-gray-50 hover:bg-white transition-colors relative group";
+                
+                // Extraer los datos del JSON (Soporta nombres en inglés o español)
+                const word = item.word || item.palabra || "";
+                const type = item.type || item.tipo || "Vocabulario";
+                const meaning = item.meaning || item.significado || "";
+                const example = item.example || item.ejemplo || "";
+
+                const playBtn = `
+                    <button onclick="speak('${word.replace(/'/g, "\\'")} : ${example.replace(/'/g, "\\'")}')" class="absolute top-3 right-3 bg-neon-blue text-white p-2 border-2 border-black hover:bg-blue-600 transition-transform active:scale-90" style="background-color: var(--color-neon-blue);">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                    </button>
+                `;
+
+                card.innerHTML = `
+                    ${playBtn}
+                    <div class="flex items-center gap-2 mb-1">
+                        <h3 class="font-bold text-xl">${word}</h3>
+                        <span class="bg-black text-white text-[10px] px-2 py-0.5 uppercase font-bold tracking-wider font-tech">${type}</span>
+                    </div>
+                    <p class="text-base font-medium text-gray-700 mb-2">${meaning}</p>
+                    ${example ? `<div class="bg-white border-l-4 border-neon-pink p-2 text-base italic font-medium" style="border-color: var(--color-neon-pink);">"${example}"</div>` : ''}
+                `;
+                resultsContainer.appendChild(card);
+            });
+            
+            // Mensaje si hay más resultados ocultos
+            if(items.length > 10) {
+                 const moreMsg = document.createElement('p');
+                 moreMsg.className = "text-xs font-bold text-gray-400 text-center mt-2 font-tech";
+                 moreMsg.innerText = `+${items.length - 10} palabras ocultas (Usa el buscador para encontrarlas)`;
+                 resultsContainer.appendChild(moreMsg);
+            }
+        }
+
+        function searchDictionary() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = dictionary.filter(item => 
+                (item.word && item.word.toLowerCase().includes(query)) || 
+                (item.palabra && item.palabra.toLowerCase().includes(query)) ||
+                (item.meaning && item.meaning.toLowerCase().includes(query)) ||
+                (item.significado && item.significado.toLowerCase().includes(query))
+            );
+            renderDictionary(filtered);
+        }
+        
+        // Animación de CSS dinámica para el sintetizador de voz
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = `
+            @keyframes soundwave {
+                0% { height: 4px; }
+                50% { height: 20px; }
+                100% { height: 4px; }
+            }
+            .speaking .wave {
+                animation: soundwave 0.5s infinite ease-in-out;
+            }
+            .speaking .wave:nth-child(2) { animation-delay: 0.1s; }
+            .speaking .wave:nth-child(3) { animation-delay: 0.2s; }
+            .speaking .wave:nth-child(4) { animation-delay: 0.3s; }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+
+</body>
+</html>
